@@ -86,7 +86,7 @@ int sock_map_prog_detach(const union bpf_attr *attr, enum bpf_prog_type ptype)
 	struct fd f;
 	int ret;
 
-	if (attr->attach_flags)
+	if (attr->attach_flags || attr->replace_bpf_fd)
 		return -EINVAL;
 
 	f = fdget(ufd);
